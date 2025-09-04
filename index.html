@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cell Wise</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="particles-js"></div>
+
+  <div id="welcome-screen" class="screen">
+    <div class="welcome-text">Bienvenido a Cell Wise</div>
+  </div>
+
+  <div id="menu-container">
+    <main id="main-menu" class="hidden">
+      <div class="title">Menú Principal</div>
+      <div class="menu-buttons">
+        <button onclick="showSection('celula_vegetal')">Celula vegetal</button>
+        <button onclick="showSection('celula_animal')">Celula animal</button>
+        <button onclick="showSection('diferencias')">Diferencias y semejanzas</button>
+        <button onclick="showSection('juegos')">Minijuegos</button>
+        <button onclick="showSection('creditos')">Créditos</button>
+        <button onclick="exitApp()">Salir</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Secciones ocultas -->
+<section id="celula_vegetal" class="section hidden vegetal-bg">
+  <h2>Célula Vegetal</h2>
+
+  <p>La célula vegetal es una célula eucariota que forma parte de los tejidos de las plantas. A diferencia de la célula animal, posee una pared celular rígida, cloroplastos y una gran vacuola central. Cumple funciones vitales como la fotosíntesis, almacenamiento de nutrientes y sostén estructural.</p>
+
+  <h3>Funciones principales:</h3>
+  <ul>
+    <li>Realizar la fotosíntesis para producir su propio alimento.</li>
+    <li>Almacenar agua, sales y nutrientes.</li>
+    <li>Dar soporte estructural a la planta mediante la pared celular.</li>
+    <li>Intercambiar gases y transportar sustancias.</li>
+  </ul>
+
+  <h3>Orgánulos celulares:</h3>
+  <div class="accordion">
+
+    <div class="accordion-item">
+      <button class="accordion-button">Pared celular</button>
+      <div class="accordion-content">
+        <img src="https://s1.significados.com/foto/pared-celular-98.jpg?class=article" alt="Pared celular">
+        <p>Es una estructura rígida que rodea la membrana plasmática. Brinda soporte, protección y forma definida a la célula. Está compuesta principalmente por celulosa.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Cloroplastos</button>
+      <div class="accordion-content">
+        <img src="https://cdn0.bioenciclopedia.com/es/posts/5/9/7/cloroplasto_que_es_funcion_y_estructura_795_orig.jpg" alt="Cloroplastos">
+        <p>Son los orgánulos responsables de la fotosíntesis. Contienen clorofila, que captura la luz solar para convertirla en energía química.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Vacuola central</button>
+      <div class="accordion-content">
+        <img src="https://www.abcfichas.com/wp-content/uploads/2021/06/La-Vacuola-Funcion-y-Partes.jpg" alt="Vacuola central">
+        <p>Gran compartimento lleno de líquido que almacena agua, nutrientes y desechos. Ayuda a mantener la forma de la célula por presión interna (turgencia).</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Núcleo</button>
+      <div class="accordion-content">
+        <img src="https://cdn0.ecologiaverde.com/es/posts/8/7/2/nucleo_3278_2_600.jpg" alt="Núcleo">
+        <p>Controla las funciones celulares y contiene el material genético (ADN). Está rodeado por la envoltura nuclear y regula el metabolismo, crecimiento y reproducción celular.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Membrana plasmática</button>
+      <div class="accordion-content">
+        <img src="https://static.preparaenem.com/2022/10/estrutura-membrana-plasmatica.jpg">
+        <p>Se encuentra justo debajo de la pared celular. Regula el paso de sustancias hacia el interior y exterior de la célula.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Citoplasma</button>
+      <div class="accordion-content">
+        <img src="https://cdn0.ecologiaverde.com/es/posts/2/4/6/citoplasma_que_es_funcion_y_estructura_4642_orig.jpg">
+        <p>Es el medio interno de la célula donde flotan los orgánulos. Permite el movimiento de sustancias y el desarrollo de procesos metabólicos.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Mitocondria</button>
+      <div class="accordion-content">
+        <img src="https://i.ibb.co/TMzmvnQc/Screenshot-20250412-085210.png">
+        <p>Produce la energía (ATP) necesaria para las funciones celulares, mediante el proceso de respiración celular.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Ribosomas</button>
+      <div class="accordion-content">
+        <img src="https://cdn0.ecologiaverde.com/es/posts/5/9/7/estructura_de_los_ribosomas_3795_3_600.jpg" alt="Ribosomas">
+        <p>Fabrican proteínas a partir del ARN mensajero. Pueden encontrarse libres o adheridos al retículo endoplasmático rugoso.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Retículo endoplasmático rugoso</button>
+      <div class="accordion-content">
+        <img src="https://cdn0.bioenciclopedia.com/es/posts/1/0/0/reticulo_endoplasmatico_rugoso_que_es_funcion_estructura_y_diferencia_con_el_liso_1001_orig.jpg" alt="Retículo endoplasmático rugoso">
+        <p>Participa en la producción y transporte de proteínas. Tiene ribosomas adheridos a su superficie.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Retículo endoplasmático liso</button>
+      <div class="accordion-content">
+        <img src="https://cdn0.ecologiaverde.com/es/posts/0/4/8/reticulo_endoplasmatico_liso_que_es_y_funcion_4840_orig.jpg" alt="Retículo endoplasmático liso">
+        <p>No tiene ribosomas. Interviene en la síntesis de lípidos, metabolismo de carbohidratos y detoxificación de sustancias.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Aparato de Golgi</button>
+      <div class="accordion-content">
+        <img src="https://www.lifeder.com/wp-content/uploads/2020/06/aparato-de-Golgi-ilust-lifeder.jpg" alt="Aparato de Golgi">
+        <p>Modifica, empaqueta y distribuye proteínas y lípidos producidos en el retículo endoplasmático.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Peroxisomas</button>
+      <div class="accordion-content">
+        <img src="https://cdn0.ecologiaverde.com/es/posts/2/5/2/peroxisomas_funcion_y_estructura_5252_600.jpg" alt="Peroxisomas">
+        <p>Orgánulos encargados de descomponer sustancias tóxicas como el peróxido de hidrógeno y participar en el metabolismo de lípidos.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="back-button" onclick="returnToMenu()">Volver</button>
+</section>
+
+<section id="celula_animal" class="section hidden animal-bg">
+  <h2>Célula Animal</h2>
+
+  <p>La célula animal es una célula eucariota que forma parte de los tejidos y órganos de los animales. Se caracteriza por no tener pared celular ni cloroplastos, a diferencia de las células vegetales. Es altamente especializada y se encarga de funciones vitales como la reproducción, el metabolismo, el crecimiento y la comunicación celular.</p>
+
+  <h3>Funciones principales:</h3>
+  <ul>
+    <li>Transformar nutrientes en energía (metabolismo).</li>
+    <li>Reparar tejidos y multiplicarse (reproducción celular).</li>
+    <li>Recibir y procesar señales externas.</li>
+    <li>Almacenar información genética.</li>
+  </ul>
+
+  <h3>Orgánulos celulares:</h3>
+  <div class="accordion">
+
+    <div class="accordion-item">
+      <button class="accordion-button">Núcleo</button>
+      <div class="accordion-content">
+        <img src="https://s1.significados.com/foto/nucleo-celular_bg.png?class=article" alt="Núcleo">
+        <p>Contiene el ADN y es el centro de control de la célula. Regula el crecimiento, el metabolismo y la reproducción. Está rodeado por una envoltura nuclear que permite el intercambio de sustancias con el citoplasma.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Citoplasma</button>
+      <div class="accordion-content">
+        <img src="https://www.genome.gov/sites/default/files/tg/es/illustration/___Citoplasma.jpg">
+        <p>Es una sustancia gelatinosa que rodea al núcleo y donde flotan los orgánulos. Facilita el transporte de materiales y es el medio donde ocurren muchas reacciones químicas.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Membrana plasmática</button>
+      <div class="accordion-content">
+        <img src="https://cdn0.ecologiaverde.com/es/posts/9/7/2/membrana_plasmatica_3279_4_600.jpg" alt="Membrana plasmática">
+        <p>Es una barrera semipermeable que separa el interior de la célula del entorno. Controla qué sustancias entran y salen de la célula, permitiendo la comunicación y protección celular.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Mitocondria</button>
+      <div class="accordion-content">
+        <img src="https://cdn0.bioenciclopedia.com/es/posts/2/6/7/mitocondria_que_es_funcion_y_estructura_762_600.jpg">
+        <p>Conocida como la “central energética” de la célula. Produce ATP a través de la respiración celular, energía vital para las funciones celulares.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Ribosomas</button>
+      <div class="accordion-content">
+        <img src="https://cdn0.bioenciclopedia.com/es/posts/5/9/0/que_son_los_ribosomas_y_cual_es_su_funcion_1095_orig.jpg"
+        <p>Pequeñas estructuras encargadas de sintetizar proteínas. Pueden encontrarse libres en el citoplasma o adheridas al retículo endoplasmático rugoso.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Retículo endoplasmático rugoso</button>
+      <div class="accordion-content">
+        <img src="https://cdn0.ecologiaverde.com/es/posts/0/8/8/reticulo_endoplasmatico_rugoso_que_es_y_funcion_4880_orig.jpg"
+        <p>Red de membranas con ribosomas adheridos. Participa en la producción de proteínas que serán exportadas o usadas en la membrana celular.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Retículo endoplasmático liso</button>
+      <div class="accordion-content">
+        <img src="https://www7.uc.cl/sw_educ/biologia/bio100/imagenes/6643dc349d6filenameD229typeimagegif.gif"
+        <p>No tiene ribosomas. Se encarga de la síntesis de lípidos, detoxificación de sustancias y almacenamiento de calcio.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Aparato de Golgi</button>
+      <div class="accordion-content">
+        <img src="https://s1.significados.com/foto/aparato-de-golgi-2_bg.png?class=article"
+        <p>Modifica, clasifica y empaca proteínas y lípidos para ser transportados dentro o fuera de la célula.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Lisosomas</button>
+      <div class="accordion-content">
+        <img src="https://avanceyperspectiva.cinvestav.mx/wp-content/uploads/2020/10/lisosoma-AyP.jpg"
+        <p>Contienen enzimas digestivas que degradan sustancias no deseadas, desechos celulares o partes dañadas.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Centrosoma y centriolos</button>
+      <div class="accordion-content">
+        <img src="https://www.genome.gov/sites/default/files/tg/es/illustration/___Centri__olo.jpg"
+        <p>Participan en la organización del citoesqueleto y en la división celular. Son importantes en la formación del huso mitótico.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Citoesqueleto</button>
+      <div class="accordion-content">
+        <img src="https://cdn0.ecologiaverde.com/es/posts/5/7/6/citoesqueleto_que_es_caracteristicas_funcion_y_estructura_4675_orig.jpg"
+        <p>Red de fibras proteicas que da forma y soporte a la célula. También facilita el movimiento de orgánulos y vesículas.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Peroxisomas</button>
+      <div class="accordion-content">
+        <img src="https://www.lifeder.com/wp-content/uploads/2020/06/peroxisomas-ilust-lifeder.jpg"
+        <p>Orgánulos que contienen enzimas para descomponer ácidos grasos y eliminar sustancias tóxicas como el peróxido de hidrógeno.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="back-button" onclick="returnToMenu()">Volver</button>
+</section>
+
+<section id="diferencias" class="section hidden diferencias-bg">
+  <h2>Diferencias y Semejanzas</h2>
+
+  <p>Las células vegetales y animales son los dos tipos principales de células eucariotas. Ambas forman los organismos multicelulares como plantas y animales, pero tienen funciones y estructuras específicas que las distinguen.</p>
+  <p>Comprender estas diferencias y similitudes nos ayuda a entender cómo funciona la vida. Las células vegetales están enfocadas en producir su alimento por fotosíntesis, mientras que las animales están diseñadas para moverse, comunicarse y adaptarse rápidamente a su entorno.</p>
+
+  <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-button">Diferencias</button>
+      <div class="accordion-content">
+        <img src="https://s1.significados.com/foto/celula-vegetal-y-animal-comparacion-35.jpg?class=article" alt="Comparación célula vegetal y animal">
+        <ul>
+          <li>La célula vegetal posee una pared celular rígida hecha de celulosa; la célula animal no.</li>
+          <li>Las vegetales tienen cloroplastos que realizan fotosíntesis; las animales carecen de ellos.</li>
+          <li>En la célula vegetal, la vacuola central es muy grande y ocupa gran parte de la célula; en la animal son pequeñas o múltiples.</li>
+          <li>Las células animales tienen centriolos, que participan en la división celular; las vegetales no los poseen.</li>
+          <li>Los lisosomas son abundantes en las células animales y muy pocos o ausentes en las vegetales.</li>
+          <li>Las células vegetales generan su energía por fotosíntesis; las animales por respiración celular.</li>
+          <li>Las vegetales tienen formas geométricas y regulares; las animales tienen formas irregulares y flexibles.</li>
+          <li>Las vegetales están orientadas al soporte, almacenamiento y fotosíntesis; las animales a la movilidad, respuesta rápida y comunicación.</li>
+          <li>• Las células animales tienen más organelos móviles para desplazarse.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-button">Semejanzas</button>
+      <div class="accordion-content">
+        <img src="https://cdn0.ecologiaverde.com/es/posts/3/3/5/semejanzas_entre_celula_animal_y_vegetal_1533_1_600.jpg" alt="Semejanzas entre célula animal y vegetal">
+        <ul>
+          <li>Ambas son eucariotas, con núcleo y envoltura nuclear.</li>
+          <li>Poseen membrana plasmática que regula el paso de sustancias.</li>
+          <li>Contienen ADN en su núcleo, que dirige todas las funciones celulares.</li>
+          <li>Tienen citoplasma, donde ocurren procesos metabólicos.</li>
+          <li>Comparten orgánulos como mitocondrias, ribosomas, aparato de Golgi, retículo endoplasmático liso y rugoso, y peroxisomas.</li>
+          <li>Realizan funciones como metabolismo, crecimiento, reproducción y síntesis de proteínas.</li>
+          <li>Ambas usan ATP como fuente de energía para sus actividades.</li>
+          <li>Se comunican con otras células mediante señales químicas.</li>
+          <li>Forman tejidos dentro de organismos multicelulares.</li>
+          <li>Son fundamentales para el funcionamiento del organismo al que pertenecen.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-button" onclick="returnToMenu()">Volver</button>
+</section>
+
+<section id="juegos" class="section hidden">
+  <div id="juegos-subcontenedor">
+    <h2>Minijuegos</h2>
+
+    <div id="submenu-juegos" class="juegos-submenu">
+      <button class="subgame-button" onclick="mostrarJuego('sopa')">Sopa de Letras</button>
+      <button class="subgame-button" onclick="mostrarJuego('atrapa')">Atrapa la célula</button>
+      <button class="subgame-button" onclick="mostrarJuego('memoria')">Memoria</button>
+      <button class="back-button" onclick="returnToMenu()">Volver</button>
+    </div>
+  </div>
+
+  <!-- Juego Sopa de Letras -->
+  <div id="juego-sopa" class="hidden">
+    <h3>Sopa de Letras</h3>
+    <div id="sopa-letras" class="sopa-container">
+      <div class="sopa-grid" id="wordsearch-container"></div>
+      <div class="sopa-palabras">
+        <h4>Palabras a buscar:</h4>
+        <ul id="lista-palabras"></ul>
+      </div>
+    </div>
+    <button class="back-button" onclick="volverAlSubmenu()">Volver al menú de juegos</button>
+  </div>
+
+  <!-- Juego Atrapa la célula -->
+  <div id="juego-atrapa" class="hidden">
+    <h3>Atrapa la célula</h3>
+    <div id="atrapa-container" class="game-container"></div>
+    <button class="back-button" onclick="volverAlSubmenu()">Volver al menú de juegos</button>
+  </div>
+
+  <!-- Juego Memoria -->
+  <div id="juego-memoria" class="hidden">
+    <h3>Memoria</h3>
+    <div id="memoria-container" class="memory-grid"></div>
+    <button class="back-button" onclick="volverAlSubmenu()">Volver al menú de juegos</button>
+  </div>
+</section>
+
+
+
+
+</section>
+
+<section id="creditos" class="section hidden creditos-bg">
+  <h2>Créditos</h2>
+  <p>Con mucho cariño el grupo de tecnología agradece a Lic. Elizabeth Castillo.</p>
+
+  <audio id="sonido_creditos" src="sonido_de_creditos.mp3"></audio>
+  <button class="back-button" onclick="returnToMenu()">Volver</button>
+</section>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

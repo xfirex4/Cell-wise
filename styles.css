@@ -1,0 +1,665 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Quicksand:wght@400;600&display=swap');
+
+/* Reset general */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* Fondo de partículas */
+#particles-js {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+/* Fondo degradado */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top left, #388e3c, #1b5e20);
+  opacity: 0.6;
+  z-index: -3;
+}
+
+/* Cuerpo */
+body {
+  font-family: 'Quicksand', sans-serif;
+  color: white;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* Pantalla de bienvenida */
+.screen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom right, #388e3c, #1b5e20);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  transition: opacity 1.5s ease, visibility 1.5s ease;
+  flex-direction: column;
+}
+
+.screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.welcome-text {
+  font-size: 3.5em;
+  font-family: 'Playfair Display', serif;
+  animation: fadeIn 1.5s ease-out, floatUp 2.5s ease-in-out;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Contenedor del menú */
+#menu-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+/* Menú principal */
+#main-menu {
+  background-color: rgba(10, 50, 10, 0.6);
+  border-radius: 25px;
+  padding: 35px 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  width: 80%;
+  max-width: 320px;
+  flex-direction: column;
+  align-items: center;
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+  display: none;
+}
+
+#main-menu.show {
+  display: flex;
+  animation: slideFadeIn 1s ease forwards;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.title {
+  font-size: 2.4em;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Botones del menú */
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#main-menu.show .menu-buttons {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-buttons button {
+  border: none;
+  border-radius: 14px;
+  padding: 16px 24px;
+  font-weight: bold;
+  font-size: 1.2em;
+  color: white;
+  cursor: pointer;
+  width: 85%;
+  max-width: 260px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.menu-buttons button:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+.menu-buttons button:active {
+  transform: scale(0.97);
+}
+
+.menu-buttons button:nth-child(1) {
+  /* Célula vegetal */
+  background: #66bb6a;
+}
+
+.menu-buttons button:nth-child(2) {
+  /* Célula animal */
+  background: #ff7043;
+}
+
+.menu-buttons button:nth-child(3) {
+  /* Diferencias y Semejanzas */
+  background: #f06292;
+}
+
+.menu-buttons button:nth-child(4) {
+  /* Minijuegos */
+  background: #1e88e5;
+}
+
+.menu-buttons button:nth-child(5) {
+  /* Créditos */
+  background: linear-gradient(to right, #ffeb3b, #fdd835);
+  color: #212121;
+}
+
+.menu-buttons button:nth-child(6) {
+  /* Salir */
+  background: #e53935;
+}
+
+/* Secciones (centradas en pantalla) */
+.section {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  width: 90%;
+  max-width: 720px;
+  height: auto;
+  padding: 40px 30px;
+  background-color: rgba(10, 50, 10, 0.6);
+  border-radius: 25px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  color: white;
+  text-align: left;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+.section.show {
+  display: block;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Elementos internos animados */
+.section p, 
+.section h2, 
+.section h3, 
+.section ul, 
+.section div {
+  animation: slideDown 0.8s ease forwards;
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+/* Acordeones */
+.accordion {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.accordion-item {
+  margin-bottom: 12px;
+}
+
+.accordion-button {
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.accordion-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 10px;
+  transition: max-height 0.5s ease, padding-bottom 0.5s ease;
+}
+
+.accordion-button.active + .accordion-content {
+  padding-bottom: 15px;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(50px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Oculto */
+.hidden {
+  display: none;
+}
+
+/* Ajustes para que las secciones no se corten */
+.section {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  width: 90%;
+  max-width: 720px;
+  padding: 20px 15px;
+  background-color: rgba(10, 50, 10, 0.6);
+  border-radius: 25px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  color: white;
+  text-align: left;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Estilo bonito para botón de regresar (verde fuerte) */
+.back-button {
+  background: #e53935; 
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 1.1em;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.back-button:hover {
+  background: #00b359; /* un poco más oscuro al pasar el mouse */
+  transform: scale(1.05);
+}
+
+.back-button:active {
+  transform: scale(0.95);
+}
+
+.sopa-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+
+.sopa-grid {
+  display: grid;
+  border: 3px solid white;
+  padding: 10px;
+  border-radius: 15px;
+  overflow-x: auto;
+  background: rgba(255,255,255,0.05);
+}
+
+.letra {
+  width: 32px;
+  height: 32px;
+  margin: 1px;
+  background-color: rgba(255,255,255,0.1);
+  color: white;
+  font-weight: bold;
+  font-size: 1em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.letra.seleccionada {
+  background-color: #fdd835;
+  color: black;
+}
+
+.letra.correcta {
+  background-color: #66bb6a;
+  color: black;
+}
+
+.sopa-palabras {
+  max-width: 250px;
+  background-color: rgba(255,255,255,0.05);
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+#lista-palabras {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#lista-palabras li {
+  margin: 6px 0;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+}
+
+#lista-palabras li.encontrada {
+  background-color: #66bb6a;
+  color: black;
+  font-weight: bold;
+}
+
+.sopa-grid {
+  display: grid;
+  border: 2px solid white;
+  padding: 8px;
+  border-radius: 10px;
+  background-color: rgba(255,255,255,0.05);
+  grid-template-columns: repeat(auto-fit, minmax(24px, 1fr));
+  max-width: 90vw;
+  gap: 2px;
+}
+
+.letra {
+  width: 24px;
+  height: 24px;
+  font-size: 0.9em;
+  border-radius: 5px;
+}
+
+.juegos-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.subgame-button {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 22px;
+  font-size: 1.1em;
+  background: linear-gradient(to right, #81c784, #388e3c);
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, filter 0.2s ease;
+  cursor: pointer;
+  width: 80%;
+  max-width: 260px;
+}
+
+.subgame-button:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+.subgame-button:active {
+  transform: scale(0.95);
+}
+
+#atrapa-container {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.atrapa-emoji {
+  position: absolute;
+  font-size: 3rem;
+  cursor: pointer;
+  user-select: none;
+  animation: floatCell 2s infinite alternate ease-in-out;
+}
+
+#atrapa-score {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 1.2em;
+  color: white;
+  z-index: 1;
+}
+
+@keyframes floatCell {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(30px, 30px); }
+}
+
+
+
+.accordion-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 10px auto;
+  border-radius: 10px; /* opcional, para que se vean más bonitas */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /* opcional */
+}
+
+/* Célula */
+.atrapa-emoji {
+  font-size: 3rem;
+  padding: 10px;
+  cursor: pointer;
+  position: absolute;
+  transition: top 0.3s ease, left 0.3s ease;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+/* Explosión */
+.explosion-particle {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.boton-victoria {
+  background: linear-gradient(to right, #00c853, #64dd17);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 1em;
+  font-weight: bold;
+  margin: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.boton-victoria:hover {
+  transform: scale(1.05);
+  background: linear-gradient(to right, #76ff03, #00e676);
+}
+
+.victory-background {
+  animation: victoryGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes victoryGlow {
+  0% { background-color: rgba(0, 255, 100, 0.1); }
+  100% { background-color: rgba(0, 255, 100, 0.3); }
+}
+
+.confeti {
+  position: absolute;
+  top: -40px;
+  font-size: 2rem;
+  animation: caer 3s linear infinite;
+  z-index: 999;
+  pointer-events: none;
+}
+
+@keyframes caer {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+#memoria-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+#memoria-intentos {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #fff;
+  text-shadow: 0 0 6px #00ff99;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.memory-card {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 1.8em;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  aspect-ratio: 1;
+  transition: background 0.2s ease;
+}
+
+.memory-card:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.memory-card.revealed {
+  background-color: #00e676;
+  color: black;
+}
+
+/* Mensaje de victoria */
+.memoria-victoria {
+  color: #00ff99;
+  font-size: 2em;
+  margin-top: 20px;
+  text-align: center;
+  text-shadow: 0 0 10px #00ff99;
+  animation: fadeIn 0.6s ease;
+}
+
+.memory-card.incorrect {
+  background-color: rgba(255, 0, 0, 0.8); /* rojo fuerte y más opaco */
+  color: white;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.9); /* brillo rojo */
+  border: 2px solid #ff0000;
+}
+
+/* Botón rosado */
+.menu-buttons button:nth-child(3) {
+  background: #f06292;
+}
+
+
+/* Fondos personalizados con colores chillones y transparentes */
+
+
+.animal-bg {
+  background-color: rgba(255, 87, 34, 0.4); /* naranja vibrante */
+}
+
+.diferencias-bg {
+  background-color: rgba(255, 64, 129, 0.4); /* rosado fuerte */
+}
+
+.creditos-bg {
+  background-color: rgba(255, 235, 59, 0.35); /* amarillo brillante translúcido */
+}
+
